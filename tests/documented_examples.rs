@@ -2499,10 +2499,7 @@ fn a_non_positive_month_span_is_refused() {
     }
     // One month is a legitimate span and still reads as one.
     assert_eq!(
-        run(&["cal", "2026", "9", "-n", "1"])
-            .lines()
-            .filter(|l| l.ends_with('月'))
-            .count(),
+        civil_titles(&run(&["cal", "2026", "9", "-n", "1"])).len(),
         1
     );
 }
@@ -2515,11 +2512,26 @@ fn lunar_titles(output: &str) -> Vec<String> {
         .collect()
 }
 
+/// Whether a line is a civil grid title (`2026年9月`) rather than a week row
+/// whose last cell happens to be a lunar month name such as `六月`.
+fn is_civil_title(line: &str) -> bool {
+    let Some(rest) = line.strip_suffix('月') else {
+        return false;
+    };
+    let Some((year, month)) = rest.split_once('年') else {
+        return false;
+    };
+    !year.is_empty()
+        && year.bytes().all(|byte| byte.is_ascii_digit())
+        && !month.is_empty()
+        && month.bytes().all(|byte| byte.is_ascii_digit())
+}
+
 /// The grid titles of a civil run, in order.
 fn civil_titles(output: &str) -> Vec<String> {
     output
         .lines()
-        .filter(|line| line.ends_with('月'))
+        .filter(|line| is_civil_title(line))
         .map(str::to_string)
         .collect()
 }
