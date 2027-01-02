@@ -123,9 +123,9 @@ dependencies = [
 
 [[package]]
 name = "lunar-rs"
-version = "1.0.0-rc1"
+version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "95e5de2c9e5eda6ad9eb53ba75c97084b9288d12226f984174c8d10aa2f8b5c7"
+checksum = "74c637314ec5c15e75a6be479c606b90076252734141c4f7f791359cb8587b3d"
 
 [[package]]
 name = "once_cell_polyfill"
